@@ -1,407 +1,1415 @@
 
-<script>
-(function () {
-    "use strict";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Goat ♡</title>
 
-    /* SPARKLES */
-    document.addEventListener('click', function(e) {
-        const sparkle = document.createElement('span');
-        sparkle.className = 'sparkle';
-        sparkle.textContent = ['✦','✧','♡','⋆'][
-            Math.floor(Math.random() * 4)
-        ];
-        sparkle.style.left = e.clientX + 'px';
-        sparkle.style.top = e.clientY + 'px';
-        document.body.appendChild(sparkle);
-        setTimeout(() => sparkle.remove(), 850);
-    });
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&display=swap');
 
-    /* MUSIC */
-    const song = document.getElementById('birthdaySong');
-    const musicBtn = document.getElementById('musicBtn');
+:root {
+    --orange: #e87936;
+    --deep-orange: #b94f24;
+    --peach: #f6b98c;
+    --cream: #fff3df;
+    --brown: #573526;
+    --dark: #291b18;
+    --purple: #e9d9f5;
+}
 
-    window.toggleMusic = function() {
-        if (!song || !musicBtn) return;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        if (song.paused) {
-            song.play().catch(() => {
-                alert('Please check that music/Nights.mp3 is uploaded to your GitHub repository.');
-            });
-        } else {
-            song.pause();
-        }
-    };
+html { scroll-behavior: smooth; }
 
-    if (song) {
-        song.addEventListener('play', () => {
-            musicBtn.textContent = 'Ⅱ';
-        });
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 15% 10%, #ffcf9b 0, transparent 28%),
+        radial-gradient(circle at 90% 35%, #f5b17f 0, transparent 25%),
+        linear-gradient(145deg, #f8d1a7, #f9e7ce 45%, #e9a16c);
+    overflow-x: hidden;
+}
 
-        song.addEventListener('pause', () => {
-            musicBtn.textContent = '▶';
-        });
+button { font-family: inherit; cursor: pointer; }
 
-        song.addEventListener('ended', () => {
-            musicBtn.textContent = '▶';
-        });
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.script { font-family: 'Caveat', cursive; }
+
+section {
+    padding: 75px 20px;
+    position: relative;
+}
+
+.container {
+    width: min(900px, 100%);
+    margin: auto;
+}
+
+.section-title {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: var(--brown);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #80563f;
+    margin-bottom: 35px;
+    font-size: .95rem;
+}
+
+.glow {
+    box-shadow: 0 0 18px #f6a45a55, 0 0 38px #e8793630;
+}
+
+button, .clickable {
+    transition: transform .25s, box-shadow .25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #a84c2b35;
+}
+
+/* Floating decorations */
+
+.decor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .65;
+    animation: drift 5s ease-in-out infinite;
+}
+
+.decor.one {
+    top: 12%;
+    left: 5%;
+    font-size: 24px;
+}
+
+.decor.two {
+    top: 45%;
+    right: 5%;
+    font-size: 21px;
+    animation-delay: 1s;
+}
+
+.decor.three {
+    bottom: 12%;
+    left: 7%;
+    font-size: 20px;
+    animation-delay: 2s;
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-13px) rotate(8deg); }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    animation: sparkleOut .8s ease-out forwards;
+    font-size: 17px;
+}
+
+@keyframes sparkleOut {
+    0% { opacity: 1; transform: scale(.5) rotate(0); }
+    100% { opacity: 0; transform: scale(1.6) translateY(-30px) rotate(50deg); }
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    background:
+        radial-gradient(ellipse at 50% 100%, #f6a66e, transparent 60%),
+        linear-gradient(150deg, #f7c18f, #fce9d0 55%, #e99a60);
+    overflow: hidden;
+}
+
+.hero::before, .hero::after {
+    content: "✧";
+    position: absolute;
+    color: #fff8e7;
+    font-size: 45px;
+    text-shadow: 0 0 20px white;
+    animation: twinkle 3s infinite;
+}
+
+.hero::before {
+    top: 18%;
+    left: 15%;
+}
+
+.hero::after {
+    right: 13%;
+    bottom: 20%;
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .35; transform: scale(.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.small-label {
+    display: inline-block;
+    background: #fff5e5b8;
+    color: var(--deep-orange);
+    border: 1px solid #fff9ed;
+    border-radius: 30px;
+    padding: 9px 17px;
+    font-size: .75rem;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #733c25;
+    font-size: clamp(3rem, 12vw, 6.2rem);
+    line-height: 1.05;
+    text-shadow: 0 5px 25px #ffffff70;
+}
+
+.hero h1 span {
+    color: #d96d35;
+    font-style: italic;
+}
+
+.hero p {
+    margin: 20px auto 28px;
+    max-width: 440px;
+    line-height: 1.8;
+    color: #744d38;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #d96d35, #a94524);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 0 22px #e8793670;
+}
+
+.scroll-note {
+    margin-top: 35px;
+    font-size: .75rem;
+    color: #956448;
+}
+
+/* Music */
+
+.music-section { padding-top: 30px; }
+
+.music-card {
+    max-width: 430px;
+    margin: auto;
+    background: #fff4e5d9;
+    border: 1px solid #fffaf0;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 12px 35px #914a2c20;
+}
+
+.album-art {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffb04f, #e66a28, #873e20);
+    display: grid;
+    place-items: center;
+    color: #fff3df;
+    font-size: 30px;
+    box-shadow: 0 0 18px #e8793660;
+}
+
+.music-info { flex: 1; }
+
+.music-info strong {
+    display: block;
+    color: var(--brown);
+}
+
+.music-info small { color: #9b7055; }
+
+.music-btn {
+    border: none;
+    background: var(--deep-orange);
+    color: white;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+}
+
+/* Instagram DM */
+
+.dm-section { background: #fff0dd80; }
+
+.phone {
+    max-width: 390px;
+    margin: auto;
+    background: #fff;
+    border: 8px solid #352b28;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px #57352635, 0 0 30px #f5a96d45;
+}
+
+.phone-top {
+    padding: 17px 16px 13px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    height: 39px;
+    width: 39px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e87936, #f5c28e);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 19px;
+}
+
+.profile-name strong {
+    font-size: .9rem;
+    display: block;
+}
+
+.profile-name small {
+    font-size: .7rem;
+    color: #888;
+}
+
+.chat-area {
+    height: 380px;
+    overflow-y: auto;
+    padding: 17px 13px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.chat-date {
+    text-align: center;
+    font-size: .65rem;
+    color: #999;
+    margin: 8px 0;
+}
+
+.message {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 19px;
+    font-size: .83rem;
+    line-height: 1.5;
+    animation: messageIn .35s ease-out;
+}
+
+@keyframes messageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.received {
+    align-self: flex-start;
+    background: #efefef;
+    border-bottom-left-radius: 5px;
+}
+
+.sent {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #c9a0e8, #a978d3);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.chat-choices {
+    padding: 13px;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-choices button {
+    border: 1px solid #e4c7f2;
+    background: #fff8ff;
+    color: #77518b;
+    border-radius: 20px;
+    padding: 10px 13px;
+    font-size: .78rem;
+    text-align: left;
+}
+
+.chat-choices button:hover { background: #f1e2fa; }
+
+.dm-note {
+    text-align: center;
+    margin-top: 18px;
+    color: #956448;
+    font-size: .8rem;
+}
+
+/* DM ending and confetti */
+
+.dm-ending {
+    display: none;
+    max-width: 390px;
+    margin: 20px auto 0;
+    padding: 22px 18px;
+    text-align: center;
+    background: #fff5e8;
+    border: 1px solid #f2c69e;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #e8793660;
+    animation: messageIn .6s ease;
+}
+
+.dm-ending.show { display: block; }
+
+.dm-ending h3 {
+    color: #b94f24;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.dm-ending p {
+    color: #74452e;
+    line-height: 1.7;
+    font-size: .95rem;
+}
+
+.confetti-piece {
+    position: fixed;
+    top: -15px;
+    z-index: 999;
+    pointer-events: none;
+    animation: confettiFall 3.5s ease-in forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
     }
-
-    /* INSTAGRAM DM STORY */
-    const chatArea = document.getElementById('chatArea');
-    const chatChoices = document.getElementById('chatChoices');
-    let conversationEnded = false;
-
-    function addMessage(text, type) {
-        if (!chatArea) return;
-
-        const message = document.createElement('div');
-        message.className = 'message ' + type;
-        message.textContent = text;
-        chatArea.appendChild(message);
-        chatArea.scrollTop = chatArea.scrollHeight;
+    100% {
+        transform: translateY(110vh) rotate(800deg);
+        opacity: 0;
     }
+}
 
-    window.chooseReply = function(choiceIndex) {
-        if (conversationEnded || !chatChoices) return;
+/* Letters */
 
-        const buttons = chatChoices.querySelectorAll('button');
-        const selectedButton = buttons[choiceIndex];
+.letters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 650px;
+    margin: auto;
+}
 
-        if (!selectedButton) return;
+.letter {
+    min-height: 145px;
+    background: #fff4e3;
+    border: 1px solid #f7d6b5;
+    border-radius: 13px;
+    padding: 20px 12px;
+    text-align: center;
+    color: var(--brown);
+    box-shadow: 0 8px 22px #78412a17;
+    position: relative;
+    overflow: hidden;
+}
 
-        addMessage(selectedButton.textContent, 'sent');
-        chatChoices.innerHTML = '';
+.letter::after {
+    content: "♡";
+    position: absolute;
+    right: 10px;
+    bottom: -14px;
+    font-size: 55px;
+    color: #edc9a5;
+    opacity: .4;
+}
 
-        setTimeout(() => {
-            addMessage("they don’t know ball", 'received');
-            conversationEnded = true;
+.letter span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
 
-            chatChoices.innerHTML = `
-                <p style="text-align:center;color:#999;font-size:.75rem;padding:8px;">
-                    Seen · conversation ended ♡
-                </p>
-            `;
+.letter strong {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+}
 
-            setTimeout(() => {
-                const ending = document.getElementById('dmEnding');
-                if (ending) ending.classList.add('show');
-                window.launchConfetti();
-            }, 900);
+.letter-content {
+    display: none;
+    max-width: 500px;
+    margin: 20px auto 0;
+    background: #fff9ef;
+    border: 1px solid #f2d1ae;
+    border-radius: 17px;
+    padding: 24px;
+    text-align: center;
+    color: #69432f;
+    line-height: 1.8;
+    box-shadow: 0 0 25px #f3b47b55;
+}
 
-        }, 700);
-    };
+.letter-content.show {
+    display: block;
+    animation: messageIn .4s ease;
+}
 
-    /* CONFETTI */
-    window.launchConfetti = function() {
-        const pieces = ['🎉', '✨', '♡', '🧡', '✦', '🎊'];
+/* Photo book */
 
-        for (let i = 0; i < 65; i++) {
-            setTimeout(() => {
-                const confetti = document.createElement('span');
-                confetti.className = 'confetti-piece';
-                confetti.textContent =
-                    pieces[Math.floor(Math.random() * pieces.length)];
+.book-section { background: #f4c69d75; }
 
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.fontSize =
-                    (14 + Math.random() * 17) + 'px';
-                confetti.style.animationDuration =
-                    (2.5 + Math.random() * 2) + 's';
+.book-stage {
+    perspective: 1300px;
+    max-width: 650px;
+    margin: 35px auto 0;
+}
 
-                document.body.appendChild(confetti);
-                setTimeout(() => confetti.remove(), 5000);
-            }, i * 35);
-        }
-    };
+.book {
+    position: relative;
+    width: min(100%, 560px);
+    height: 350px;
+    margin: auto;
+    transform-style: preserve-3d;
+    transition: transform .8s;
+}
 
-    /* SECRET LETTERS */
-    const letters = [
-        "If today is ever a little difficult, remember that there are people who are genuinely happy you're here. never forget how much joy you bring into the world. ♡",
+.book.open { transform: translateX(0); }
 
-        "A little reminder that you don't have to have everything figured out. You're allowed to grow, change your mind, make mistakes and take your time. I'm rooting for you.",
+.book-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background:
+        radial-gradient(circle at 50% 45%, #d88a4c, transparent 50%),
+        linear-gradient(140deg, #9a4929, #c66d39 55%, #71351f);
+    border-radius: 8px 18px 18px 8px;
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(.2,.7,.2,1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff0d7;
+    box-shadow: 8px 12px 25px #63351f55;
+    border: 2px solid #e3a06b;
+    backface-visibility: hidden;
+}
 
-        "I appreciate your humour, your personality and all the little things that make you you. Even the questionable profile picture. Especially the questionable profile picture. 😭",
+.book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #f4c99a80;
+    border-radius: 5px 12px 12px 5px;
+}
 
-        "No big speech this time. Just wanted to remind you that you're special (mentally), you're appreciated and I hope life gives you plenty of reasons to smile."
-    ];
+.book-cover-content {
+    padding: 25px;
+    position: relative;
+}
 
-    window.openLetter = function(index) {
-        const box = document.getElementById('letterContent');
+.book-cover h3 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    color: #fff1d9;
+}
 
-        if (!box || !Number.isInteger(index) || !letters[index]) return;
+.book-cover p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: #ffdfb4;
+}
 
-        box.textContent = letters[index];
-        box.classList.add('show');
-        box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-    };
+.book.open .book-cover {
+    transform: rotateY(-165deg);
+    pointer-events: none;
+}
 
-    /* PHOTO BOOK */
-    const memories = [
-        { image: 'images/photo1.jpg', caption: 'A moment worth keeping ♡' },
-        { image: 'images/photo2.jpg', caption: 'One for the scrapbook.' },
-        { image: 'images/photo3.jpg', caption: 'A little favourite memory.' },
-        { image: 'images/photo4.jpg', caption: 'More moments like this, please.' },
-        { image: 'images/photo5.jpg', caption: 'A page I never want to forget.' },
-        { image: 'images/photo6.jpg', caption: 'The little things mean the most.' },
-        { image: 'images/photo7.jpg', caption: 'A memory with a place in this book.' },
-        { image: 'images/photo8.jpg', caption: 'And many more to come ♡' }
-    ];
+.book-pages {
+    position: absolute;
+    inset: 0;
+    background: #fff3df;
+    border-radius: 5px 15px 15px 5px;
+    box-shadow: 0 12px 25px #63351f35;
+    display: flex;
+    overflow: hidden;
+}
 
-    let currentPage = 0;
-    let bookOpened = false;
+.book-pages::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5c6a4;
+    z-index: 2;
+}
 
-    window.openBook = function() {
-        const book = document.getElementById('photoBook');
-        if (!book) return;
+.book-page {
+    width: 50%;
+    padding: 24px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(90deg, #fff8ec, #fff0dc);
+}
 
-        book.classList.add('open');
-        bookOpened = true;
+.book-page h3 {
+    font-size: 1.35rem;
+    color: #94502f;
+    margin-bottom: 12px;
+}
 
-        const instruction = document.getElementById('bookInstruction');
-        if (instruction) {
-            instruction.textContent =
-                'Your scrapbook is open! Flip through the pages ♡';
-        }
-    };
+.book-page p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: #81583e;
+    line-height: 1.4;
+}
 
-    function showPages() {
-        const left = memories[currentPage];
-        const right = memories[currentPage + 1];
+.book-page img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 5px solid white;
+    box-shadow: 0 4px 12px #6d442533;
+    background: #f0d3b4;
+}
 
-        if (!left || !right) return;
+.page-number {
+    position: absolute;
+    bottom: 12px;
+    font-size: .65rem;
+    color: #b48a68;
+}
 
-        const leftPhoto = document.getElementById('leftPhoto');
-        const rightPhoto = document.getElementById('rightPhoto');
+.book-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 23px;
+    flex-wrap: wrap;
+}
 
-        if (leftPhoto) leftPhoto.src = left.image;
-        if (rightPhoto) rightPhoto.src = right.image;
+.book-controls button {
+    border: none;
+    background: #a94f2b;
+    color: white;
+    border-radius: 25px;
+    padding: 11px 18px;
+    box-shadow: 0 0 16px #d8794255;
+}
 
-        const leftCaption = document.getElementById('leftCaption');
-        const rightCaption = document.getElementById('rightCaption');
+.book-instruction {
+    text-align: center;
+    color: #865638;
+    font-size: .85rem;
+    margin-top: 15px;
+}
 
-        if (leftCaption) leftCaption.textContent = left.caption;
-        if (rightCaption) rightCaption.textContent = right.caption;
+/* Balloons */
 
-        const leftNumber = document.getElementById('leftNumber');
-        const rightNumber = document.getElementById('rightNumber');
+.balloon-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
 
-        if (leftNumber) {
-            leftNumber.textContent =
-                String(currentPage + 1).padStart(2, '0');
-        }
+.balloon {
+    width: 85px;
+    height: 108px;
+    border-radius: 50% 50% 45% 45%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 25px;
+    position: relative;
+    animation: floatBalloon 3s ease-in-out infinite;
+    border: 2px solid #ffffff70;
+    box-shadow: inset -8px -8px 15px #00000015, 0 0 20px #fff5;
+}
 
-        if (rightNumber) {
-            rightNumber.textContent =
-                String(currentPage + 2).padStart(2, '0');
-        }
-    }
+.balloon:nth-child(1) { background: #df784e; }
+.balloon:nth-child(2) { background: #d9a06c; animation-delay: .5s; }
+.balloon:nth-child(3) { background: #a96e83; animation-delay: 1s; }
+.balloon:nth-child(4) { background: #e9a65c; animation-delay: 1.5s; }
 
-    window.nextPages = function() {
-        if (!bookOpened) {
-            window.openBook();
-            return;
-        }
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 42px;
+    background: #a56b4b;
+    bottom: -43px;
+    left: 50%;
+}
 
-        currentPage = (currentPage + 2) % memories.length;
-        showPages();
+@keyframes floatBalloon {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
 
-        const instruction = document.getElementById('bookInstruction');
-        if (instruction && currentPage === 0) {
-            instruction.textContent = 'Back to the beginning ♡';
-        }
-    };
+.balloon-message {
+    min-height: 45px;
+    text-align: center;
+    color: #794a32;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    margin-top: 28px;
+}
 
-    window.previousPages = function() {
-        if (!bookOpened) {
-            window.openBook();
-            return;
-        }
+/* Quiz */
 
-        currentPage =
-            (currentPage - 2 + memories.length) % memories.length;
+.quiz-card {
+    max-width: 520px;
+    margin: auto;
+    padding: 25px;
+    background: #fff4e5;
+    border: 1px solid #f5d1ad;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px #82452720;
+}
 
-        showPages();
-    };
+.quiz-progress {
+    font-size: .75rem;
+    color: #a66b49;
+    margin-bottom: 15px;
+}
 
-    /* BALLOONS */
-    const balloonMessages = [
-        "I hope this year is full of beautiful surprises. ♡",
-        "Never stop being your wonderfully weird self.",
-        "May all the little things you've wished for find their way to you.",
-        "Here's to more memories, more laughter and more adventures. ☀️"
-    ];
+.quiz-question {
+    color: #74452e;
+    font-size: 1.45rem;
+    margin-bottom: 20px;
+}
 
-    const popped = [];
+.quiz-options {
+    display: grid;
+    gap: 10px;
+}
 
-    window.popBalloon = function(index) {
-        if (!Number.isInteger(index) || popped.includes(index)) return;
+.quiz-options button {
+    border: 1px solid #ecc9a9;
+    background: #fffaf2;
+    border-radius: 13px;
+    padding: 13px;
+    color: #70462f;
+    text-align: left;
+}
 
-        const balloons = document.querySelectorAll('.balloon');
-        const message = document.getElementById('balloonMessage');
+.quiz-result {
+    text-align: center;
+    color: #77442d;
+    line-height: 1.8;
+}
 
-        if (!balloons[index] || !message || !balloonMessages[index]) return;
+/* Final */
 
-        popped.push(index);
+.final-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px 25px;
+    text-align: center;
+    background: #fff2df;
+    border: 1px solid #f5d1ae;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #e8793640;
+}
 
-        balloons[index].textContent = '✦';
-        balloons[index].style.opacity = '.35';
-        balloons[index].style.transform = 'scale(.8)';
-        balloons[index].disabled = true;
+.final-card h2 {
+    font-size: 2.4rem;
+    color: #a94f2b;
+    margin-bottom: 15px;
+}
 
-        message.textContent = balloonMessages[index];
-    };
+.final-card p {
+    line-height: 1.9;
+    color: #79523c;
+}
 
-    /* BIRTHDAY QUIZ */
-    const questions = [
-        {
-            q: "What was Aaliyah's opening message about?",
-            a: ["The profile picture 😭", "The weather", "A birthday cake"],
-            correct: 0
-        },
-        {
-            q: "Which artist is part of this birthday soundtrack?",
-            a: ["Frank Ocean", "Drake", "The Weeknd"],
-            correct: 0
-        },
-        {
-            q: "What colour inspired this website?",
-            a: ["Channel Orange", "Baby pink", "Forest green"],
-            correct: 0
-        },
-        {
-            q: "What should we do with questionable profile pictures?",
-            a: ["Defend the vision", "Delete the internet", "Pretend they don't exist"],
-            correct: 0
-        },
-        {
-            q: "What is this little website made with?",
-            a: ["Love and a lot of effort", "A random template", "Pure luck"],
-            correct: 0
-        },
-        {
-            q: "What should the next chapter bring?",
-            a: ["More memories", "More laughter", "All of the above ♡"],
-            correct: 2
-        }
-    ];
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #875a3e;
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+}
 
-    let questionIndex = 0;
-    let score = 0;
+/* Responsive */
 
-    function renderQuestion() {
-        const q = questions[questionIndex];
-        if (!q) return;
+@media(max-width: 520px) {
+    section { padding: 60px 16px; }
+    .book { height: 285px; }
+    .book-page { padding: 16px 10px; }
+    .book-page img { height: 125px; }
+    .book-page h3 { font-size: 1.1rem; }
+    .book-page p { font-size: 1rem; }
+    .book-cover h3 { font-size: 2rem; }
+    .letters-grid { gap: 10px; }
+    .letter { min-height: 125px; }
+}
+</style>
+</head>
 
-        const progress = document.getElementById('quizProgress');
-        const question = document.getElementById('quizQuestion');
-        const options = document.getElementById('quizOptions');
+<body>
 
-        if (!progress || !question || !options) return;
+<div class="decor one">✧</div>
+<div class="decor two">♡</div>
+<div class="decor three">✦</div>
 
-        progress.textContent =
-            `QUESTION ${questionIndex + 1} OF ${questions.length}`;
+<!-- HERO -->
 
-        question.textContent = q.q;
-        options.innerHTML = '';
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="small-label">A LITTLE SOMETHING FOR YOU ♡</div>
 
-        q.a.forEach((answer, index) => {
-            const button = document.createElement('button');
-            button.textContent = answer;
-            button.type = 'button';
-            button.addEventListener('click', () => answerQuestion(index));
-            options.appendChild(button);
-        });
-    }
+        <h1>Happy Birthday,<br><span>Aphiwe.</span></h1>
 
-    function answerQuestion(index) {
-        if (questionIndex >= questions.length) return;
+        <p>
+            Another one, because youre worth so much more than just one little website!
+            A few little memories of us so far, a few surprises, and a whole lot of love for my goat.
+        </p>
 
-        if (index === questions[questionIndex].correct) score++;
+        <button class="primary-btn" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+            Open your birthday surprise !! ♡
+        </button>
 
-        questionIndex++;
+        <div class="scroll-note">SCROLL DOWN TO EXPLORE RIGHT NOWUH ↓</div>
+    </div>
+</section>
 
-        if (questionIndex < questions.length) {
-            renderQuestion();
-        } else {
-            const quizCard = document.getElementById('quizCard');
-            if (!quizCard) return;
+<!-- MUSIC -->
 
-            quizCard.innerHTML = `
-                <div class="quiz-result">
-                    <div style="font-size:40px;">☀️</div>
-                    <h2 style="font-family:'Playfair Display';margin-bottom:12px;">
-                        Yayayya, You did it!
-                    </h2>
-                    <p>You got ${score} out of ${questions.length}.</p>
-                    <p style="margin-top:10px;">
-                        Regardless of your score, you're still the birthday unc. ♡
-                    </p>
-                    <button type="button" class="primary-btn"
-                        style="margin-top:20px;"
-                        onclick="restartQuiz()">
-                        Play again ↻
-                    </button>
+<section class="music-section" id="music">
+    <div class="container">
+        <div class="music-card glow">
+            <div class="album-art">☀</div>
+
+            <div class="music-info">
+                <strong>Nights</strong>
+                <small>Frank Ocean · a little birthday soundtrack</small>
+            </div>
+
+            <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+        </div>
+
+        <audio id="birthdaySong" loop>
+            <source src="music/Nights.mp3" type="audio/mpeg">
+        </audio>
+
+        <p style="text-align:center;font-size:.72rem;color:#936449;margin-top:12px;">
+            Press play for the soundtrack dude ♡
+        </p>
+    </div>
+</section>
+
+<!-- DM STORY -->
+
+<section class="dm-section" id="messages">
+    <div class="container">
+        <h2 class="section-title">The beginning of weirdly something</h2>
+        <p class="section-subtitle">POV: you're Aphiwe, and you just received a message.</p>
+
+        <div class="phone">
+            <div class="phone-top">
+                <div class="avatar">♡</div>
+
+                <div class="profile-name">
+                    <strong>aal1yxh</strong>
+                    <small>Instagram · active now</small>
                 </div>
-            `;
-        }
-    }
+            </div>
 
-    window.restartQuiz = function() {
-        questionIndex = 0;
-        score = 0;
+            <div class="chat-area" id="chatArea">
+                <div class="chat-date">TODAY</div>
 
-        const quizCard = document.getElementById('quizCard');
-        if (!quizCard) return;
+                <div class="message received">
+                    i can’t take anything seriously with that pfp dude 😭🙏💔
+                </div>
+            </div>
 
-        quizCard.innerHTML = `
-            <div class="quiz-progress" id="quizProgress"></div>
-            <h3 class="quiz-question" id="quizQuestion"></h3>
+            <div class="chat-choices" id="chatChoices">
+                <button onclick="chooseReply(0)">LMAOOO what's wrong with it 😭</button>
+                <button onclick="chooseReply(1)">it's perfect coz everyone hates it😭</button>
+                <button onclick="chooseReply(2)">you just don't understand my vision</button>
+            </div>
+        </div>
+
+        <div class="dm-ending" id="dmEnding">
+            <div style="font-size:35px;margin-bottom:12px;">🎉 ♡ ✨</div>
+            <h3>CONGRATULATIONS!!</h3>
+            <p>
+                little did you know you’d definitely totally fall in love
+                with this awesome person (me) 😭💗
+            </p>
+            <div style="font-size:25px;margin-top:12px;">♡ ✧ ♡</div>
+        </div>
+
+        <p class="dm-note">Some conversations deserve a little replay ♡</p>
+    </div>
+</section>
+
+<!-- LETTERS -->
+
+<section id="letters">
+    <div class="container">
+        <h2 class="section-title">Little letters for you i guess 🙄</h2>
+        <p class="section-subtitle">Pick one. They're all yours.</p>
+
+        <div class="letters-grid">
+            <button class="letter" onclick="openLetter(0)">
+                <span>💌</span><strong>Open when you need to remember: </strong>
+            </button>
+
+            <button class="letter" onclick="openLetter(1)">
+                <span>🌷</span><strong>Something else...👀</strong>
+            </button>
+
+            <button class="letter" onclick="openLetter(2)">
+                <span>☀️</span><strong>One more.. 🥹</strong>
+            </button>
+
+            <button class="letter" onclick="openLetter(3)">
+                <span>🧡</span><strong>Last one FrFr </strong>
+            </button>
+        </div>
+
+        <div class="letter-content" id="letterContent"></div>
+    </div>
+</section>
+
+<!-- PHOTO BOOK -->
+
+<section class="book-section" id="book">
+    <div class="container">
+        <h2 class="section-title">Our cutie scrapbook</h2>
+        <p class="section-subtitle">A book of the awesome time weve had and little things worth keeping forever.</p>
+
+        <div class="book-stage">
+            <div class="book" id="photoBook">
+
+                <div class="book-pages">
+                    <div class="book-page" id="leftPage">
+                        <h3>Little moments</h3>
+                        <img id="leftPhoto" src="images/photo1.jpg" alt="Memory one">
+                        <p id="leftCaption">I love this one ♡</p>
+                        <span class="page-number" id="leftNumber">01</span>
+                    </div>
+
+                    <div class="book-page" id="rightPage">
+                        <h3>...and this </h3>
+                        <img id="rightPhoto" src="images/photo2.jpg" alt="Memory two">
+                        <p id="rightCaption">I'll teach you to take pictures one day.</p>
+                        <span class="page-number" id="rightNumber">02</span>
+                    </div>
+                </div>
+
+                <div class="book-cover" onclick="openBook()">
+                    <div class="book-cover-content">
+                        <div style="font-size:28px;">✧ ♡ ✧</div>
+                        <h3>Our chud journey so far...</h3>
+                        <p>i cant wait to fill up the pages of my life with you, nothing serious</p>
+                        <p style="font-size:1rem;margin-top:20px;">tap to open</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="book-controls">
+            <button onclick="previousPages()">← Previous</button>
+            <button onclick="nextPages()">Next →</button>
+        </div>
+
+        <p class="book-instruction" id="bookInstruction">
+            Tap the cover to open your little book.
+        </p>
+    </div>
+</section>
+
+<!-- BALLOONS -->
+
+<section id="balloons">
+    <div class="container">
+        <h2 class="section-title">Make a birthday wish</h2>
+        <p class="section-subtitle">Tap the balloons to reveal little messages.</p>
+
+        <div class="balloon-grid">
+            <button class="balloon" onclick="popBalloon(0)">♡</button>
+            <button class="balloon" onclick="popBalloon(1)">✦</button>
+            <button class="balloon" onclick="popBalloon(2)">♡</button>
+            <button class="balloon" onclick="popBalloon(3)">✧</button>
+        </div>
+
+        <div class="balloon-message" id="balloonMessage">
+            There's something waiting inside each one...
+        </div>
+    </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+    <div class="container">
+        <h2 class="section-title">A little birthday quiz</h2>
+        <p class="section-subtitle">Let's see how well you remember the lore (ouu shiii).</p>
+
+        <div class="quiz-card" id="quizCard">
+            <div class="quiz-progress" id="quizProgress">QUESTION 1 OF 6</div>
+            <h3 class="quiz-question" id="quizQuestion">Ready?</h3>
             <div class="quiz-options" id="quizOptions"></div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section id="final">
+    <div class="container">
+        <div class="final-card">
+            <div style="font-size:35px;margin-bottom:15px;">☀️ ♡ ✧</div>
+            <h2>One last thing...</h2>
+
+            <p>
+                Happy birthday, Aphiwe. I hope you liked this, and dont get the
+                wrong idea... i dont like you or anything 🙄... anyway!
+                thank you for always being there for me and always trying.
+
+                <br><br>
+
+                I will always choose you, even when you dont choose yourself
+                (i will remind you how lovable you are!)
+
+                <br><br>
+
+                Here's to more more reels and things only we get (Seripoo and plate mentioned?!)
+
+                <br><br>
+
+                <span class="script" style="font-size:2rem;color:#d46c37;">
+                    With love, Aaliyah ♡
+                </span>
+            </p>
+
+            <button class="primary-btn" style="margin-top:22px;" onclick="celebrate()">
+                One more surprise ✨
+            </button>
+
+            <p id="finalSurprise" style="margin-top:18px;"></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    made with love, just for you ♡
+</footer>
+
+<script>
+
+/* Sparkles when the screen is tapped */
+
+document.addEventListener('click', function(e) {
+    const sparkle = document.createElement('span');
+    sparkle.className = 'sparkle';
+    sparkle.textContent = ['✦','✧','♡','⋆'][Math.floor(Math.random()*4)];
+    sparkle.style.left = e.clientX + 'px';
+    sparkle.style.top = e.clientY + 'px';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 850);
+});
+
+/* Music */
+
+const song = document.getElementById('birthdaySong');
+const musicBtn = document.getElementById('musicBtn');
+
+function toggleMusic() {
+    if (song.paused) {
+        song.play().then(() => {
+            musicBtn.textContent = 'Ⅱ';
+        }).catch(() => {
+            alert('Please check that music/Nights.mp3 is uploaded to your GitHub repository.');
+        });
+    } else {
+        song.pause();
+        musicBtn.textContent = '▶';
+    }
+}
+
+song.addEventListener('ended', () => musicBtn.textContent = '▶');
+
+/* Instagram DM story */
+
+const chatArea = document.getElementById('chatArea');
+const chatChoices = document.getElementById('chatChoices');
+
+let conversationEnded = false;
+
+function addMessage(text, type) {
+    const message = document.createElement('div');
+    message.className = 'message ' + type;
+    message.textContent = text;
+    chatArea.appendChild(message);
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function chooseReply(choiceIndex) {
+    if (conversationEnded) return;
+
+    const buttons = chatChoices.querySelectorAll('button');
+    if (!buttons[choiceIndex]) return;
+
+    const reply = buttons[choiceIndex].textContent;
+    addMessage(reply, 'sent');
+
+    chatChoices.innerHTML = '';
+
+    setTimeout(() => {
+        addMessage("they don’t know ball", 'received');
+
+        conversationEnded = true;
+
+        chatChoices.innerHTML = `
+            <p style="text-align:center;color:#999;font-size:.75rem;padding:8px;">
+                Seen · conversation ended ♡
+            </p>
         `;
 
+        setTimeout(() => {
+            document.getElementById('dmEnding').classList.add('show');
+            launchConfetti();
+        }, 900);
+
+    }, 700);
+}
+
+/* Confetti celebration */
+
+function launchConfetti() {
+    const pieces = ['🎉', '✨', '♡', '🧡', '✦', '🎊'];
+
+    for (let i = 0; i < 65; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('span');
+            confetti.className = 'confetti-piece';
+
+            confetti.textContent =
+                pieces[Math.floor(Math.random() * pieces.length)];
+
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.fontSize = (14 + Math.random() * 17) + 'px';
+
+            confetti.style.animationDuration =
+                (2.5 + Math.random() * 2) + 's';
+
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }, i * 35);
+    }
+}
+
+/* Letters */
+
+const letters = [
+    "If today is ever a little difficult, remember that there are people who are genuinely happy you're here. never forget how much joy you bring into the world. ♡",
+
+    "A little reminder that you don't have to have everything figured out. You're allowed to grow, change your mind, make mistakes and take your time. I'm rooting for you.",
+
+    "I appreciate your humour, your personality and all the little things that make you you. Even the questionable profile picture. Especially the questionable profile picture. 😭",
+
+    "No big speech this time. Just wanted to remind you that you're special (mentally), you're appreciated and I hope life gives you plenty of reasons to smile."
+];
+
+function openLetter(index) {
+    const box = document.getElementById('letterContent');
+    box.textContent = letters[index];
+    box.classList.add('show');
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* Photo book */
+
+const memories = [
+    { image: 'images/photo1.jpg', caption: 'A moment worth keeping ♡' },
+    { image: 'images/photo2.jpg', caption: 'One for the scrapbook.' },
+    { image: 'images/photo3.jpg', caption: 'A little favourite memory.' },
+    { image: 'images/photo4.jpg', caption: 'More moments like this, please.' },
+    { image: 'images/photo5.jpg', caption: 'A page I never want to forget.' },
+    { image: 'images/photo6.jpg', caption: 'The little things mean the most.' },
+    { image: 'images/photo7.jpg', caption: 'A memory with a place in this book.' },
+    { image: 'images/photo8.jpg', caption: 'And many more to come ♡' }
+];
+
+let currentPage = 0;
+let bookOpened = false;
+
+function openBook() {
+    document.getElementById('photoBook').classList.add('open');
+    bookOpened = true;
+
+    document.getElementById('bookInstruction').textContent =
+        'Your scrapbook is open! Flip through the pages ♡';
+}
+
+function showPages() {
+    const left = memories[currentPage];
+    const right = memories[currentPage + 1];
+
+    document.getElementById('leftPhoto').src = left.image;
+    document.getElementById('leftCaption').textContent = left.caption;
+    document.getElementById('leftNumber').textContent =
+        String(currentPage + 1).padStart(2,'0');
+
+    document.getElementById('rightPhoto').src = right.image;
+    document.getElementById('rightCaption').textContent = right.caption;
+    document.getElementById('rightNumber').textContent =
+        String(currentPage + 2).padStart(2,'0');
+}
+
+function nextPages() {
+    if (!bookOpened) {
+        openBook();
+        return;
+    }
+
+    if (currentPage + 2 < memories.length) {
+        currentPage += 2;
+        showPages();
+    } else {
+        currentPage = 0;
+        showPages();
+
+        document.getElementById('bookInstruction').textContent =
+            'Back to the beginning ♡';
+    }
+}
+
+function previousPages() {
+    if (!bookOpened) {
+        openBook();
+        return;
+    }
+
+    if (currentPage >= 2) {
+        currentPage -= 2;
+        showPages();
+    } else {
+        currentPage = memories.length - 2;
+        showPages();
+    }
+}
+
+/* Balloons */
+
+const balloonMessages = [
+    "I hope this year is full of beautiful surprises. ♡",
+    "Never stop being your wonderfully weird self.",
+    "May all the little things you've wished for find their way to you.",
+    "Here's to more memories, more laughter and more adventures. ☀️"
+];
+
+let popped = [];
+
+function popBalloon(index) {
+    if (popped.includes(index)) return;
+
+    popped.push(index);
+
+    const balloons = document.querySelectorAll('.balloon');
+    balloons[index].textContent = '✦';
+    balloons[index].style.opacity = '.35';
+    balloons[index].style.transform = 'scale(.8)';
+
+    document.getElementById('balloonMessage').textContent =
+        balloonMessages[index];
+}
+
+/* Quiz */
+
+const questions = [
+    {
+        q: "What was Aaliyah's opening message about?",
+        a: ["The profile picture 😭", "The weather", "A birthday cake"],
+        correct: 0
+    },
+    {
+        q: "Which artist is part of this birthday soundtrack?",
+        a: ["Frank Ocean", "Drake", "The Weeknd"],
+        correct: 0
+    },
+    {
+        q: "What colour inspired this website?",
+        a: ["Channel Orange", "Baby pink", "Forest green"],
+        correct: 0
+    },
+    {
+        q: "What should we do with questionable profile pictures?",
+        a: ["Defend the vision", "Delete the internet", "Pretend they don't exist"],
+        correct: 0
+    },
+    {
+        q: "What is this little website made with?",
+        a: ["Love and a lot of effort", "A random template", "Pure luck"],
+        correct: 0
+    },
+    {
+        q: "What should the next chapter bring?",
+        a: ["More memories", "More laughter", "All of the above ♡"],
+        correct: 2
+    }
+];
+
+let questionIndex = 0;
+let score = 0;
+
+function renderQuestion() {
+    const q = questions[questionIndex];
+
+    document.getElementById('quizProgress').textContent =
+        `QUESTION ${questionIndex + 1} OF ${questions.length}`;
+
+    document.getElementById('quizQuestion').textContent = q.q;
+
+    const options = document.getElementById('quizOptions');
+    options.innerHTML = '';
+
+    q.a.forEach((answer, index) => {
+        const button = document.createElement('button');
+        button.textContent = answer;
+        button.onclick = () => answerQuestion(index);
+        options.appendChild(button);
+    });
+}
+
+function answerQuestion(index) {
+    if (index === questions[questionIndex].correct) score++;
+
+    questionIndex++;
+
+    if (questionIndex < questions.length) {
         renderQuestion();
-    };
+    } else {
+        document.getElementById('quizCard').innerHTML = `
+            <div class="quiz-result">
+                <div style="font-size:40px;">☀️</div>
 
-    /* FINAL SURPRISE */
-    window.celebrate = function() {
-        const surprise = document.getElementById('finalSurprise');
+                <h2 style="font-family:'Playfair Display';margin-bottom:12px;">
+                    You did it!
+                </h2>
 
-        if (surprise) {
-            surprise.innerHTML =
-                'SURPRISE! ♡ Get loved! you're appreciated and stuck with this birthday website. ✧';
-        }
+                <p>You got ${score} out of ${questions.length}.</p>
 
-        for (let i = 0; i < 18; i++) {
-            setTimeout(() => {
-                const heart = document.createElement('span');
+                <p style="margin-top:10px;">
+                    Regardless of your score, you're still the birthday boy. ♡
+                </p>
 
-                heart.textContent =
-                    ['♡','✦','☀️','✧'][Math.floor(Math.random() * 4)];
+                <button class="primary-btn" style="margin-top:20px;" onclick="restartQuiz()">
+                    Play again ↻
+                </button>
+            </div>
+        `;
+    }
+}
 
-                heart.style.position = 'fixed';
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.bottom = '-30px';
-                heart.style.fontSize = (18 + Math.random() * 20) + 'px';
-                heart.style.zIndex = '200';
-                heart.style.pointerEvents = 'none';
-                heart.style.transition =
-                    'transform 3s linear, opacity 3s';
+function restartQuiz() {
+    questionIndex = 0;
+    score = 0;
 
-                document.body.appendChild(heart);
+    document.getElementById('quizCard').innerHTML = `
+        <div class="quiz-progress" id="quizProgress"></div>
+        <h3 class="quiz-question" id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+    `;
 
-                requestAnimationFrame(() => {
-                    heart.style.transform =
-                        `translateY(-${window.innerHeight + 80}px) rotate(180deg)`;
-                    heart.style.opacity = '0';
-                });
-
-                setTimeout(() => heart.remove(), 3100);
-            }, i * 100);
-        }
-    };
-
-    /* START QUIZ */
     renderQuestion();
+}
 
-})();
+/* Final surprise */
+
+function celebrate() {
+    document.getElementById('finalSurprise').innerHTML =
+        'SURPRISE! ♡ You are officially loved, appreciated and stuck with this birthday website. ✧';
+
+    for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+            const heart = document.createElement('span');
+
+            heart.textContent = ['♡','✦','☀️','✧'][Math.floor(Math.random()*4)];
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random()*100 + 'vw';
+            heart.style.bottom = '-30px';
+            heart.style.fontSize = (18 + Math.random()*20) + 'px';
+            heart.style.zIndex = '200';
+            heart.style.pointerEvents = 'none';
+            heart.style.transition = 'transform 3s linear, opacity 3s';
+
+            document.body.appendChild(heart);
+
+            requestAnimationFrame(() => {
+                heart.style.transform =
+                    `translateY(-${window.innerHeight + 80}px) rotate(180deg)`;
+                heart.style.opacity = '0';
+            });
+
+            setTimeout(() => heart.remove(), 3100);
+        }, i * 100);
+    }
+}
+
+renderQuestion();
+
 </script>
+</body>
+</html>
+
+can you also make the motions more smooth,
