@@ -1,1 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Aphiwe 🍊</title>
+<style>
+:root{--o:#ff7a1a;--o2:#ffb36b;--w:#fffaf4;--ink:#3a1d08}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:var(--w);color:var(--ink);text-align:center}
+header{background:linear-gradient(160deg,var(--o),var(--o2));color:#fff;padding:48px 16px}
+h1{margin:0;font-size:2.3rem;letter-spacing:1px}
+.tag{font-style:italic;opacity:.95}
+section{max-width:560px;margin:24px auto;padding:20px;background:#fff;border:2px solid var(--o2);border-radius:18px}
+h2{color:var(--o);margin-top:0}
+button{background:var(--o);color:#fff;border:0;border-radius:24px;padding:10px 18px;margin:4px;font-size:1rem;cursor:pointer}
+button:hover{background:#e56300}
+.ghost{background:#fff;color:var(--o);border:2px solid var(--o)}
+#note,#vibe,#score,#gscore,#wish{margin-top:10px;min-height:1.4em}
+.chat{display:flex;flex-direction:column;gap:6px;text-align:left;margin:10px 0;min-height:80px}
+.b{max-width:80%;padding:8px 12px;border-radius:16px}
+.me{align-self:flex-end;background:var(--o);color:#fff}
+.them{align-self:flex-start;background:#ffe5cc}
+.ig{font-size:.85rem;color:var(--o);text-align:left}
+#arena{position:relative;height:200px;border:2px dashed var(--o2);border-radius:12px;margin-top:10px;overflow:hidden}
+#arena span{position:absolute;font-size:36px;cursor:pointer;user-select:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍊 Happy Birthday, Aphiwe 🍊</h1>
+  <p class="tag">A Frank Ocean–inspired birthday tribute: channel orange, all day</p>
+  <audio id="song" src="song.mp3" loop></audio>
+  <button class="ghost" onclick="toggleSong()" id="sbtn">▶ Play Aphiwe's song</button>
+</header>
 
+<section>
+  <h2>Notes for Aphiwe</h2>
+  <button onclick="note()">Open a note ✉️</button>
+  <div id="note"></div>
+</section>
+
+<section>
+  <h2>Pick your birthday mood</h2>
+  <button onclick="vibe('Pink + White')">Pink + White</button>
+  <button onclick="vibe('Nights')">Nights</button>
+  <button onclick="vibe('Pyramids')">Pyramids</button>
+  <button onclick="vibe('Self Control')">Self Control</button>
+  <div id="vibe"></div>
+</section>
+
+<section>
+  <h2>Story: The DM</h2>
+  <div class="ig">📱 Instagram • Direct message</div>
+  <div class="chat" id="chat"></div>
+  <div id="choices"></div>
+</section>
+
+<section>
+  <h2>Frank Ocean quiz</h2>
+  <div id="q"></div>
+  <div id="score"></div>
+</section>
+
+<section>
+  <h2>Catch the oranges 🍊</h2>
+  <button onclick="startGame()">Start (15 sec)</button>
+  <div id="gscore">Score: 0</div>
+  <div id="arena"></div>
+</section>
+
+<section>
+  <h2>Make a wish</h2>
+  <button onclick="wish()">🎂 Blow out the candles</button>
+  <div id="wish"></div>
+</section>
+
+<footer style="padding:20px;font-size:.9rem">Made for Aphiwe with love 🧡</footer>
+
+<script>
+const NAME="Aphiwe";
+
+// SONG: put your own mp3 named song.mp3 in the repo
+const song=document.getElementById('song'),sbtn=document.getElementById('sbtn');
+function toggleSong(){
+  if(song.paused){song.play().catch(()=>alert('Add song.mp3 to the repo folder!'));sbtn.textContent='⏸ Pause song'}
+  else{song.pause();sbtn.textContent="▶ Play "+NAME+"'s song"}
+}
+
+// NOTES: edit these
+const notes=[
+ "Happy birthday, "+NAME+"! Hope today feels like a golden hour 🌅",
+ NAME+", you deserve a day as warm as a Channel Orange summer 🍊",
+ "Another year around the sun, "+NAME+" ☀️ Make it a good one.",
+ "Take a late drive tonight, "+NAME+" 🚗 windows down.",
+ "Make a wish, "+NAME+". Seriously. ✨"
+];
+function note(){document.getElementById('note').textContent=notes[Math.floor(Math.random()*notes.length)]}
+
+// MOODS (my own words, no lyrics)
+const vibes={
+ "Pink + White":"A soft, sunny, everything-is-okay kind of birthday 🌸",
+ "Nights":"A day that starts easy and gets better after dark 🌙",
+ "Pyramids":"Go big: dress up, make it an event 👑",
+ "Self Control":"A quiet, tender, think-about-the-year birthday 💭"
+};
+function vibe(k){document.getElementById('vibe').textContent=k+": "+vibes[k]}
+
+// STORY: edit names and lines
+const story={
+ start:{text:"A new DM request: 'hey, I saw you posting about Channel Orange. Best album?? 👀'",
+  opts:[["Reply: 'Honestly, yes.'","a"],["Reply: 'Blonde is better'","b"]]},
+ a:{them:"Okay, we have the same taste. Which song first?",
+  opts:[["Pink + White","c"],["Thinkin Bout You","c"]]},
+ b:{them:"Bold. Okay, defend that. I'm listening 😌",
+  opts:[["Reply: 'Nights, enough said'","c"],["Reply: 'I take it back'","a"]]},
+ c:{them:"Okay this is a good conversation. Can I get your number? We keep texting here and I miss half of it 😭",
+  opts:[["Share it 📱","d"],["Keep it on Instagram for now","d"]]},
+ d:{them:"(Now texting) Happy birthday, "+NAME+"! I made you a playlist 🍊🎂",
+  opts:[["Reply: 'Send it!!'","end"],["Reply: 'You didn't have to'","end"]]},
+ end:{them:"THE END. Happy birthday, "+NAME+"! Replay?",opts:[["Replay","start"]]}
+};
+const chat=document.getElementById('chat'),choices=document.getElementById('choices');
+function bubble(t,c){const d=document.createElement('div');d.className='b '+c;d.textContent=t;chat.appendChild(d)}
+function go(k){
+  const s=story[k];
+  if(k==='start')chat.innerHTML='';
+  if(s.text)bubble(s.text,'them');
+  if(s.them)setTimeout(()=>bubble(s.them,'them'),400);
+  choices.innerHTML='';
+  s.opts.forEach(([label,next])=>{
+    const b=document.createElement('button');b.textContent=label;
+    b.onclick=()=>{
+      if(next!=='start')bubble(label.replace(/^Reply: '?|'$/g,''),'me');
+      go(next)
+    };
+    choices.appendChild(b)
+  })
+}
+go('start');
+
+// QUIZ: edit questions (c = index of correct answer, starting at 0)
+const quiz=[
+ {q:"Which Frank Ocean album has a color in the title?",a:["Blonde","Channel Orange"],c:1},
+ {q:"Which year was Blonde released?",a:["2012","2016"],c:1},
+ {q:"Which is a Frank Ocean song title?",a:["Pyramids","Skyscrapers"],c:0},
+ {q:"What color is "+NAME+"'s birthday?",a:["Orange","Green"],c:0}
+];
+let qi=0,sc=0;
+function showQ(){
+  const el=document.getElementById('q');
+  if(qi>=quiz.length){el.innerHTML='';document.getElementById('score').textContent=`Done! Score: ${sc}/${quiz.length} 🎉`;return}
+  const o=quiz[qi];
+  el.innerHTML=`<p>${o.q}</p>`;
+  o.a.forEach((t,i)=>{
+    const b=document.createElement('button');b.textContent=t;
+    b.onclick=()=>{if(i===o.c)sc++;qi++;showQ()};
+    el.appendChild(b)
+  })
+}
+showQ();
+
+// GAME
+let gs=0,timer,spawn;
+function startGame(){
+  const arena=document.getElementById('arena');
+  gs=0;arena.innerHTML='';
+  document.getElementById('gscore').textContent='Score: 0';
+  clearInterval(spawn);clearTimeout(timer);
+  spawn=setInterval(()=>{
+    const s=document.createElement('span');s.textContent='🍊';
+    s.style.left=Math.random()*(arena.clientWidth-40)+'px';
+    s.style.top=Math.random()*(arena.clientHeight-40)+'px';
+    s.onclick=()=>{gs++;document.getElementById('gscore').textContent='Score: '+gs;s.remove()};
+    arena.appendChild(s);
+    setTimeout(()=>s.remove(),1200)
+  },600);
+  timer=setTimeout(()=>{clearInterval(spawn);arena.innerHTML='';document.getElementById('gscore').textContent='Time! Final score: '+gs+' 🎉'},15000)
+}
+
+// WISH
+function wish(){document.getElementById('wish').textContent="🕯️ Wish made. Happy birthday, "+NAME+"! 🧡"}
+</script>
+</body>
+</html>
