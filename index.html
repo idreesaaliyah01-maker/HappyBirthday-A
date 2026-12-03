@@ -3,33 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Aphiwe 🍊</title>
+<title>Happy Birthday Aphiwe ✨</title>
 <style>
-:root{--o:#ff7a1a;--o2:#ffb36b;--w:#fffaf4;--ink:#3a1d08}
+:root{--o:#ff7a1a;--o2:#ffc27d;--gold:#d4a24c;--w:#fffaf4;--ink:#3a1d08}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:var(--w);color:var(--ink);text-align:center}
-header{background:linear-gradient(160deg,var(--o),var(--o2));color:#fff;padding:48px 16px}
-h1{margin:0;font-size:2.3rem;letter-spacing:1px}
-.tag{font-style:italic;opacity:.95}
-section{max-width:560px;margin:24px auto;padding:20px;background:#fff;border:2px solid var(--o2);border-radius:18px}
-h2{color:var(--o);margin-top:0}
-button{background:var(--o);color:#fff;border:0;border-radius:24px;padding:10px 18px;margin:4px;font-size:1rem;cursor:pointer}
-button:hover{background:#e56300}
-.ghost{background:#fff;color:var(--o);border:2px solid var(--o)}
-#note,#vibe,#score,#gscore,#wish{margin-top:10px;min-height:1.4em}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at top,#fff3e3,var(--w) 60%);color:var(--ink);text-align:center;overflow-x:hidden}
+header{background:linear-gradient(160deg,#ff6a00,#ffb36b 60%,#ffe0b8);color:#fff;padding:56px 16px;text-shadow:0 2px 8px rgba(120,50,0,.35)}
+h1{margin:0;font-size:2.8rem;font-weight:normal;letter-spacing:3px;font-style:italic}
+.tag{font-style:italic;letter-spacing:1px}
+section{max-width:580px;margin:26px auto;padding:22px;background:rgba(255,255,255,.92);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 6px 22px rgba(212,162,76,.25)}
+h2{color:var(--o);margin:0 0 12px;font-size:2rem;font-weight:normal;font-style:italic;letter-spacing:1px}
+h2::after{content:"✦";display:block;color:var(--gold);font-size:.9rem;margin-top:4px}
+button{background:linear-gradient(135deg,var(--o),#ff9a40);color:#fff;border:0;border-radius:24px;padding:10px 18px;margin:4px;font-size:1rem;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px rgba(255,122,26,.35)}
+button:hover{filter:brightness(.93)}
+.ghost{background:#fff;color:var(--o);border:2px solid var(--o);box-shadow:none}
+#note,#vibe,#score,#gscore,#hscore,#wish{margin-top:10px;min-height:1.4em}
 .chat{display:flex;flex-direction:column;gap:6px;text-align:left;margin:10px 0;min-height:80px}
-.b{max-width:80%;padding:8px 12px;border-radius:16px}
-.me{align-self:flex-end;background:var(--o);color:#fff}
-.them{align-self:flex-start;background:#ffe5cc}
+.b{max-width:82%;padding:8px 12px;border-radius:16px}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--o),#ff9a40);color:#fff}
+.them{align-self:flex-start;background:#ffe9d2}
+.b img{max-width:100%;border-radius:10px;display:block}
+.div{align-self:center;font-size:.85rem;color:var(--gold);font-style:italic;margin:8px 0}
 .ig{font-size:.85rem;color:var(--o);text-align:left}
 #arena{position:relative;height:200px;border:2px dashed var(--o2);border-radius:12px;margin-top:10px;overflow:hidden}
 #arena span{position:absolute;font-size:36px;cursor:pointer;user-select:none}
+#track{position:relative;height:110px;border-bottom:3px solid var(--gold);margin-top:10px;overflow:hidden;background:linear-gradient(#fff,#fff3e3);cursor:pointer}
+.hz{position:absolute;font-size:40px;line-height:1;user-select:none}
+.sp{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg);opacity:.2}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🍊 Happy Birthday, Aphiwe 🍊</h1>
-  <p class="tag">A Frank Ocean–inspired birthday tribute: channel orange, all day</p>
+  <h1>✨ Happy Birthday, Aphiwe ✨</h1>
+  <p class="tag">A Frank Ocean–inspired birthday tribute</p>
   <audio id="song" src="song.mp3" loop></audio>
   <button class="ghost" onclick="toggleSong()" id="sbtn">▶ Play Aphiwe's song</button>
 </header>
@@ -50,14 +57,14 @@ button:hover{background:#e56300}
 </section>
 
 <section>
-  <h2>Story: The DM</h2>
+  <h2>Our Story: The DM</h2>
   <div class="ig">📱 Instagram • Direct message</div>
   <div class="chat" id="chat"></div>
   <div id="choices"></div>
 </section>
 
 <section>
-  <h2>Frank Ocean quiz</h2>
+  <h2>Our Quiz</h2>
   <div id="q"></div>
   <div id="score"></div>
 </section>
@@ -70,15 +77,31 @@ button:hover{background:#e56300}
 </section>
 
 <section>
+  <h2>Horse Jump 🐎</h2>
+  <button onclick="startHorse()">Start</button>
+  <button class="ghost" onclick="jump()">Jump!</button>
+  <div id="track"></div>
+  <div id="hscore">Tap the track or press Jump to hop over the cactus.</div>
+</section>
+
+<section>
   <h2>Make a wish</h2>
   <button onclick="wish()">🎂 Blow out the candles</button>
   <div id="wish"></div>
 </section>
 
-<footer style="padding:20px;font-size:.9rem">Made for Aphiwe with love 🧡</footer>
+<footer style="padding:24px;font-size:.95rem;font-style:italic">Made for Aphiwe with love 🧡</footer>
 
 <script>
 const NAME="Aphiwe";
+
+// SPARKLES
+setInterval(()=>{
+  const s=document.createElement('div');s.className='sp';s.textContent=['✨','✦','✧'][Math.floor(Math.random()*3)];
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*14)+'px';s.style.color='#d4a24c';
+  s.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),10000)
+},500);
 
 // SONG: put your own mp3 named song.mp3 in the repo
 const song=document.getElementById('song'),sbtn=document.getElementById('sbtn');
@@ -97,7 +120,7 @@ const notes=[
 ];
 function note(){document.getElementById('note').textContent=notes[Math.floor(Math.random()*notes.length)]}
 
-// MOODS (my own words, no lyrics)
+// MOODS
 const vibes={
  "Pink + White":"A soft, sunny, everything-is-okay kind of birthday 🌸",
  "Nights":"A day that starts easy and gets better after dark 🌙",
@@ -106,32 +129,45 @@ const vibes={
 };
 function vibe(k){document.getElementById('vibe').textContent=k+": "+vibes[k]}
 
-// STORY: edit names and lines
+// STORY: edit lines. Put your horse photo in the repo as horse.jpg
+// opts: [label, nextNode, sendHorsePic?]
 const story={
- start:{text:"A new DM request: 'hey, I saw you posting about Channel Orange. Best album?? 👀'",
-  opts:[["Reply: 'Honestly, yes.'","a"],["Reply: 'Blonde is better'","b"]]},
- a:{them:"Okay, we have the same taste. Which song first?",
-  opts:[["Pink + White","c"],["Thinkin Bout You","c"]]},
- b:{them:"Bold. Okay, defend that. I'm listening 😌",
-  opts:[["Reply: 'Nights, enough said'","c"],["Reply: 'I take it back'","a"]]},
- c:{them:"Okay this is a good conversation. Can I get your number? We keep texting here and I miss half of it 😭",
-  opts:[["Share it 📱","d"],["Keep it on Instagram for now","d"]]},
- d:{them:"(Now texting) Happy birthday, "+NAME+"! I made you a playlist 🍊🎂",
-  opts:[["Reply: 'Send it!!'","end"],["Reply: 'You didn't have to'","end"]]},
- end:{them:"THE END. Happy birthday, "+NAME+"! Replay?",opts:[["Replay","start"]]}
+ start:{label:"Instagram, the first message",them:"i can't take you seriously with that pfp dude 😭",
+  opts:[["wait, what's wrong with my pfp??","a"],["it's a masterpiece actually","a"]]},
+ a:{them:"it's a horse. why is it a horse",
+  opts:[["i have its cousin","b",true],["long story... i have its cousin tho","b",true]]},
+ b:{them:"...okay that is unfairly cute. fine. i take you seriously now 😌",
+  opts:[["good. as you should","c"],["i accept your apology","c"]]},
+ c:{label:"Two weeks later, as friends",them:"random but you're the first person i text when something happens now",
+  opts:[["same honestly","d"],["that's because i'm hilarious","d"]]},
+ d:{them:"can we move this to actual texting? Instagram keeps eating my messages 😭",
+  opts:[["yes, sending my number 📱","e"],["fine, but you're replying fast","e"]]},
+ e:{label:"Two months later, texting",them:"i caught myself smiling at my phone like an idiot again",
+  opts:[["who's making you smile 👀","f"],["you're not alone in that","f"]]},
+ f:{them:"you. it's you. i think i'm falling for you 🧡",
+  opts:[["i've been falling for a while","g"],["took you long enough","g"]]},
+ g:{label:"Now",them:"so... are we doing this? you and me?",
+  opts:[["yes 🧡","end"],["obviously yes 🧡","end"]]},
+ end:{them:"Happy birthday, "+NAME+" 🎂 you're my favorite notification. THE END, replay?",opts:[["Replay","start"]]}
 };
 const chat=document.getElementById('chat'),choices=document.getElementById('choices');
-function bubble(t,c){const d=document.createElement('div');d.className='b '+c;d.textContent=t;chat.appendChild(d)}
+function bubble(t,c,img){
+  const d=document.createElement('div');d.className='b '+c;
+  if(img){const i=document.createElement('img');i.src='horse.jpg';i.alt='horse';
+    i.onerror=()=>{i.replaceWith(document.createTextNode('🐴 (add horse.jpg to the repo)'))};d.appendChild(i)}
+  if(t)d.appendChild(document.createTextNode(t));
+  chat.appendChild(d)
+}
 function go(k){
   const s=story[k];
   if(k==='start')chat.innerHTML='';
-  if(s.text)bubble(s.text,'them');
-  if(s.them)setTimeout(()=>bubble(s.them,'them'),400);
+  if(s.label){const d=document.createElement('div');d.className='div';d.textContent='— '+s.label+' —';chat.appendChild(d)}
+  if(s.them)setTimeout(()=>bubble(s.them,'them'),k==='start'?0:400);
   choices.innerHTML='';
-  s.opts.forEach(([label,next])=>{
+  s.opts.forEach(([label,next,pic])=>{
     const b=document.createElement('button');b.textContent=label;
     b.onclick=()=>{
-      if(next!=='start')bubble(label.replace(/^Reply: '?|'$/g,''),'me');
+      if(next!=='start')bubble(label,'me',pic);
       go(next)
     };
     choices.appendChild(b)
@@ -139,11 +175,12 @@ function go(k){
 }
 go('start');
 
-// QUIZ: edit questions (c = index of correct answer, starting at 0)
+// QUIZ ABOUT YOUR RELATIONSHIP: edit to your real answers (c = index of correct answer, starting at 0)
 const quiz=[
- {q:"Which Frank Ocean album has a color in the title?",a:["Blonde","Channel Orange"],c:1},
- {q:"Which year was Blonde released?",a:["2012","2016"],c:1},
- {q:"Which is a Frank Ocean song title?",a:["Pyramids","Skyscrapers"],c:0},
+ {q:"Where did we first talk?",a:["Instagram","Snapchat"],c:0},
+ {q:"What did I say about your pfp?",a:["I can't take you seriously with that pfp","I love your pfp"],c:0},
+ {q:"What animal is on the pfp?",a:["A horse","A dog"],c:0},
+ {q:"Who said 'I think I'm falling for you' first?",a:["Me","You"],c:0},
  {q:"What color is "+NAME+"'s birthday?",a:["Orange","Green"],c:0}
 ];
 let qi=0,sc=0;
@@ -160,7 +197,7 @@ function showQ(){
 }
 showQ();
 
-// GAME
+// ORANGE GAME
 let gs=0,timer,spawn;
 function startGame(){
   const arena=document.getElementById('arena');
@@ -177,6 +214,26 @@ function startGame(){
   },600);
   timer=setTimeout(()=>{clearInterval(spawn);arena.innerHTML='';document.getElementById('gscore').textContent='Time! Final score: '+gs+' 🎉'},15000)
 }
+
+// HORSE JUMP GAME
+let hy=0,hv=0,ox=0,hs=0,hrun=null;
+const track=document.getElementById('track');
+track.addEventListener('pointerdown',jump);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&hrun){e.preventDefault();jump()}});
+function startHorse(){
+  track.innerHTML='<span id="horse" class="hz" style="left:20px;bottom:0">🐎</span><span id="ob" class="hz" style="bottom:0">🌵</span>';
+  hy=0;hv=0;hs=0;ox=track.clientWidth;clearInterval(hrun);
+  document.getElementById('hscore').textContent='Score: 0';
+  const horse=document.getElementById('horse'),ob=document.getElementById('ob');
+  hrun=setInterval(()=>{
+    hv-=1.2;hy=Math.max(0,hy+hv);if(hy===0)hv=0;
+    ox-=6+Math.min(hs*0.4,5);
+    if(ox<-40){ox=track.clientWidth;hs++;document.getElementById('hscore').textContent='Score: '+hs}
+    horse.style.bottom=hy+'px';ob.style.left=ox+'px';
+    if(ox<58&&ox>12&&hy<28){clearInterval(hrun);hrun=null;document.getElementById('hscore').textContent='Oops! Final score: '+hs+' 🐎 Tap Start to try again.'}
+  },20)
+}
+function jump(){if(hrun&&hy===0)hv=15}
 
 // WISH
 function wish(){document.getElementById('wish').textContent="🕯️ Wish made. Happy birthday, "+NAME+"! 🧡"}
