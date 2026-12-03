@@ -5,30 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday Aphiwe ✨</title>
 <style>
-:root{--o:#ff7a1a;--o2:#ffc27d;--gold:#d4a24c;--w:#fffaf4;--ink:#3a1d08}
+:root{--deep:#7a2e00;--burnt:#c2410c;--tang:#ea580c;--o:#f97316;--amber:#fb923c;--apricot:#fdba74;--peach:#fed7aa;--cream:#ffedd5;--w:#fff7ed;--gold:#d99a3d}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at top,#fff3e3,var(--w) 60%);color:var(--ink);text-align:center;overflow-x:hidden}
-header{background:linear-gradient(160deg,#ff6a00,#ffb36b 60%,#ffe0b8);color:#fff;padding:56px 16px;text-shadow:0 2px 8px rgba(120,50,0,.35)}
-h1{margin:0;font-size:2.8rem;font-weight:normal;letter-spacing:3px;font-style:italic}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% 0,#ffe3c4,var(--w) 55%);color:#4a1f05;text-align:center;overflow-x:hidden}
+header{background:linear-gradient(160deg,var(--burnt),var(--o) 45%,var(--apricot));color:#fff;padding:60px 16px;box-shadow:0 0 60px rgba(249,115,22,.55);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 35px rgba(249,115,22,.4)}to{box-shadow:0 0 75px rgba(251,146,60,.8)}}
+h1{margin:0;font-size:2.9rem;font-weight:normal;letter-spacing:3px;font-style:italic;text-shadow:0 0 18px rgba(255,237,213,.9)}
 .tag{font-style:italic;letter-spacing:1px}
-section{max-width:580px;margin:26px auto;padding:22px;background:rgba(255,255,255,.92);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 6px 22px rgba(212,162,76,.25)}
-h2{color:var(--o);margin:0 0 12px;font-size:2rem;font-weight:normal;font-style:italic;letter-spacing:1px}
+section{max-width:600px;margin:28px auto;padding:22px;background:rgba(255,255,255,.93);border:1.5px solid var(--apricot);border-radius:22px;box-shadow:0 0 32px rgba(249,115,22,.28)}
+h2{color:var(--tang);margin:0 0 12px;font-size:2.1rem;font-weight:normal;font-style:italic;letter-spacing:1px;text-shadow:0 0 14px rgba(251,146,60,.45)}
 h2::after{content:"✦";display:block;color:var(--gold);font-size:.9rem;margin-top:4px}
-button{background:linear-gradient(135deg,var(--o),#ff9a40);color:#fff;border:0;border-radius:24px;padding:10px 18px;margin:4px;font-size:1rem;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px rgba(255,122,26,.35)}
+button{background:linear-gradient(135deg,var(--tang),var(--amber));color:#fff;border:0;border-radius:24px;padding:10px 18px;margin:4px;font-size:1rem;font-family:inherit;cursor:pointer;box-shadow:0 0 14px rgba(249,115,22,.5)}
 button:hover{filter:brightness(.93)}
-.ghost{background:#fff;color:var(--o);border:2px solid var(--o);box-shadow:none}
-#note,#vibe,#score,#gscore,#hscore,#wish{margin-top:10px;min-height:1.4em}
+.ghost{background:#fff;color:var(--tang);border:2px solid var(--o);box-shadow:0 0 12px rgba(249,115,22,.3)}
+.out{margin-top:10px;min-height:1.4em}
 .chat{display:flex;flex-direction:column;gap:6px;text-align:left;margin:10px 0;min-height:80px}
 .b{max-width:82%;padding:8px 12px;border-radius:16px}
-.me{align-self:flex-end;background:linear-gradient(135deg,var(--o),#ff9a40);color:#fff}
-.them{align-self:flex-start;background:#ffe9d2}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--tang),var(--amber));color:#fff}
+.them{align-self:flex-start;background:var(--peach)}
 .b img{max-width:100%;border-radius:10px;display:block}
-.div{align-self:center;font-size:.85rem;color:var(--gold);font-style:italic;margin:8px 0}
-.ig{font-size:.85rem;color:var(--o);text-align:left}
-#arena{position:relative;height:200px;border:2px dashed var(--o2);border-radius:12px;margin-top:10px;overflow:hidden}
-#arena span{position:absolute;font-size:36px;cursor:pointer;user-select:none}
-#track{position:relative;height:110px;border-bottom:3px solid var(--gold);margin-top:10px;overflow:hidden;background:linear-gradient(#fff,#fff3e3);cursor:pointer}
-.hz{position:absolute;font-size:40px;line-height:1;user-select:none}
+.div{align-self:center;font-size:.85rem;color:var(--burnt);font-style:italic;margin:8px 0}
+.ig{font-size:.85rem;color:var(--tang);text-align:left}
+.area{position:relative;height:210px;border:2px dashed var(--apricot);border-radius:14px;margin-top:10px;overflow:hidden;background:linear-gradient(#fff,var(--cream))}
+.area span{position:absolute;font-size:38px;cursor:pointer;user-select:none}
+canvas{width:100%;height:230px;border:2px dashed var(--apricot);border-radius:14px;background:#fff;touch-action:none;margin-top:8px}
+.sw{display:inline-block;width:26px;height:26px;border-radius:50%;margin:3px;cursor:pointer;border:2px solid #fff;box-shadow:0 0 8px rgba(249,115,22,.5)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.card{height:64px;border-radius:12px;background:linear-gradient(135deg,var(--tang),var(--amber));color:#fff;font-size:30px;line-height:64px;cursor:pointer;user-select:none;box-shadow:0 0 10px rgba(249,115,22,.4)}
+.card.up{background:var(--cream);color:#000}
+.cake{font-size:46px;line-height:1.1;min-height:110px}
 .sp{position:fixed;top:-30px;pointer-events:none;z-index:9;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(180deg);opacity:.2}}
 </style>
@@ -39,12 +44,13 @@ button:hover{filter:brightness(.93)}
   <p class="tag">A Frank Ocean–inspired birthday tribute</p>
   <audio id="song" src="song.mp3" loop></audio>
   <button class="ghost" onclick="toggleSong()" id="sbtn">▶ Play Aphiwe's song</button>
+  <button class="ghost" onclick="confetti()">🎉 Confetti</button>
 </header>
 
 <section>
   <h2>Notes for Aphiwe</h2>
   <button onclick="note()">Open a note ✉️</button>
-  <div id="note"></div>
+  <div id="note" class="out"></div>
 </section>
 
 <section>
@@ -53,7 +59,7 @@ button:hover{filter:brightness(.93)}
   <button onclick="vibe('Nights')">Nights</button>
   <button onclick="vibe('Pyramids')">Pyramids</button>
   <button onclick="vibe('Self Control')">Self Control</button>
-  <div id="vibe"></div>
+  <div id="vibe" class="out"></div>
 </section>
 
 <section>
@@ -66,51 +72,83 @@ button:hover{filter:brightness(.93)}
 <section>
   <h2>Our Quiz</h2>
   <div id="q"></div>
-  <div id="score"></div>
+  <div id="score" class="out"></div>
 </section>
 
 <section>
-  <h2>Catch the oranges 🍊</h2>
+  <h2>Doodle Pad 🎨</h2>
+  <div id="sws"></div>
+  <button class="ghost" onclick="setMode('draw')">✏️ Draw</button>
+  <button class="ghost" onclick="setMode('🎂')">🎂</button>
+  <button class="ghost" onclick="setMode('🎈')">🎈</button>
+  <button class="ghost" onclick="setMode('✨')">✨</button>
+  <button class="ghost" onclick="setMode('🍊')">🍊</button>
+  <button class="ghost" onclick="clearPad()">Clear</button>
+  <canvas id="pad"></canvas>
+</section>
+
+<section>
+  <h2>Build the Cake 🎂</h2>
+  <div class="cake" id="cake">🎂</div>
+  <button onclick="addCandle()">Add candle 🕯️</button>
+  <button onclick="lightCandles()">Light 🔥</button>
+  <button onclick="blowCandles()">Blow 💨</button>
+  <div id="wish" class="out"></div>
+</section>
+
+<section>
+  <h2>Pop the Balloons 🎈</h2>
+  <button onclick="startBalloons()">Start (15 sec)</button>
+  <div id="bscore" class="out">Score: 0</div>
+  <div class="area" id="sky"></div>
+</section>
+
+<section>
+  <h2>Catch the Oranges 🍊</h2>
   <button onclick="startGame()">Start (15 sec)</button>
-  <div id="gscore">Score: 0</div>
-  <div id="arena"></div>
+  <div id="gscore" class="out">Score: 0</div>
+  <div class="area" id="arena"></div>
 </section>
 
 <section>
-  <h2>Horse Jump 🐎</h2>
-  <button onclick="startHorse()">Start</button>
-  <button class="ghost" onclick="jump()">Jump!</button>
-  <div id="track"></div>
-  <div id="hscore">Tap the track or press Jump to hop over the cactus.</div>
-</section>
-
-<section>
-  <h2>Make a wish</h2>
-  <button onclick="wish()">🎂 Blow out the candles</button>
-  <div id="wish"></div>
+  <h2>Memory Match 🧡</h2>
+  <div id="mscore" class="out">Moves: 0</div>
+  <div class="grid" id="mgrid"></div>
+  <button class="ghost" onclick="initMemory()">Shuffle</button>
 </section>
 
 <footer style="padding:24px;font-size:.95rem;font-style:italic">Made for Aphiwe with love 🧡</footer>
 
 <script>
 const NAME="Aphiwe";
+const $=id=>document.getElementById(id);
 
-// SPARKLES
+// FALLING SPARKLES
 setInterval(()=>{
   const s=document.createElement('div');s.className='sp';s.textContent=['✨','✦','✧'][Math.floor(Math.random()*3)];
-  s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*14)+'px';s.style.color='#d4a24c';
-  s.style.animationDuration=(5+Math.random()*5)+'s';
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*14)+'px';s.style.color='#fb923c';
+  s.style.textShadow='0 0 8px #f97316';s.style.animationDuration=(5+Math.random()*5)+'s';
   document.body.appendChild(s);setTimeout(()=>s.remove(),10000)
 },500);
 
+// CONFETTI
+function confetti(){
+  const cols=['#c2410c','#ea580c','#f97316','#fb923c','#fdba74','#fed7aa','#d99a3d'];
+  for(let i=0;i<50;i++){
+    const d=document.createElement('div');d.className='sp';
+    d.style.cssText=`left:${Math.random()*100}vw;width:9px;height:14px;background:${cols[i%cols.length]};animation-duration:${2+Math.random()*3}s`;
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5500)
+  }
+}
+
 // SONG: put your own mp3 named song.mp3 in the repo
-const song=document.getElementById('song'),sbtn=document.getElementById('sbtn');
+const song=$('song'),sbtn=$('sbtn');
 function toggleSong(){
   if(song.paused){song.play().catch(()=>alert('Add song.mp3 to the repo folder!'));sbtn.textContent='⏸ Pause song'}
   else{song.pause();sbtn.textContent="▶ Play "+NAME+"'s song"}
 }
 
-// NOTES: edit these
+// NOTES
 const notes=[
  "Happy birthday, "+NAME+"! Hope today feels like a golden hour 🌅",
  NAME+", you deserve a day as warm as a Channel Orange summer 🍊",
@@ -118,7 +156,7 @@ const notes=[
  "Take a late drive tonight, "+NAME+" 🚗 windows down.",
  "Make a wish, "+NAME+". Seriously. ✨"
 ];
-function note(){document.getElementById('note').textContent=notes[Math.floor(Math.random()*notes.length)]}
+function note(){$('note').textContent=notes[Math.floor(Math.random()*notes.length)]}
 
 // MOODS
 const vibes={
@@ -127,18 +165,18 @@ const vibes={
  "Pyramids":"Go big: dress up, make it an event 👑",
  "Self Control":"A quiet, tender, think-about-the-year birthday 💭"
 };
-function vibe(k){document.getElementById('vibe').textContent=k+": "+vibes[k]}
+function vibe(k){$('vibe').textContent=k+": "+vibes[k]}
 
-// STORY: edit lines. Put your horse photo in the repo as horse.jpg
-// opts: [label, nextNode, sendHorsePic?]
+// STORY (based on your real chat). horse.jpg is in the repo.
+// them = left bubbles, me = right bubbles. Swap lines if the sides are the other way round.
 const story={
- start:{label:"Instagram, the first message",them:"i can't take you seriously with that pfp dude 😭",
-  opts:[["wait, what's wrong with my pfp??","a"],["it's a masterpiece actually","a"]]},
- a:{them:"it's a horse. why is it a horse",
-  opts:[["i have its cousin","b",true],["long story... i have its cousin tho","b",true]]},
- b:{them:"...okay that is unfairly cute. fine. i take you seriously now 😌",
-  opts:[["good. as you should","c"],["i accept your apology","c"]]},
- c:{label:"Two weeks later, as friends",them:"random but you're the first person i text when something happens now",
+ start:{label:"7 May, 23:53 · replied to your note",them:"i can't take anything seriously with that pfp dude 😭🙏💔",
+  opts:[["Its so perfect coz everyone hates it 😭😭","a"]]},
+ a:{them:"they don't know ball",themImg:true,
+  opts:[["wait... is that a horse 😭","b"],["okay that's actually perfect","b"]]},
+ b:{them:"okay now i see it. the pfp makes sense",
+  opts:[["told you 😌","c"],["a horse knows everything","c"]]},
+ c:{label:"Weeks later, as friends",them:"random but you're the first person i text when something happens now",
   opts:[["same honestly","d"],["that's because i'm hilarious","d"]]},
  d:{them:"can we move this to actual texting? Instagram keeps eating my messages 😭",
   opts:[["yes, sending my number 📱","e"],["fine, but you're replying fast","e"]]},
@@ -150,11 +188,11 @@ const story={
   opts:[["yes 🧡","end"],["obviously yes 🧡","end"]]},
  end:{them:"Happy birthday, "+NAME+" 🎂 you're my favorite notification. THE END, replay?",opts:[["Replay","start"]]}
 };
-const chat=document.getElementById('chat'),choices=document.getElementById('choices');
+const chat=$('chat'),choices=$('choices');
 function bubble(t,c,img){
   const d=document.createElement('div');d.className='b '+c;
   if(img){const i=document.createElement('img');i.src='horse.jpg';i.alt='horse';
-    i.onerror=()=>{i.replaceWith(document.createTextNode('🐴 (add horse.jpg to the repo)'))};d.appendChild(i)}
+    i.onerror=()=>i.replaceWith(document.createTextNode('🐴 (add horse.jpg to the repo)'));d.appendChild(i)}
   if(t)d.appendChild(document.createTextNode(t));
   chat.appendChild(d)
 }
@@ -162,81 +200,113 @@ function go(k){
   const s=story[k];
   if(k==='start')chat.innerHTML='';
   if(s.label){const d=document.createElement('div');d.className='div';d.textContent='— '+s.label+' —';chat.appendChild(d)}
-  if(s.them)setTimeout(()=>bubble(s.them,'them'),k==='start'?0:400);
+  if(s.them){bubble(s.them,'them');if(s.themImg)setTimeout(()=>bubble('','them',true),350)}
   choices.innerHTML='';
-  s.opts.forEach(([label,next,pic])=>{
+  s.opts.forEach(([label,next])=>{
     const b=document.createElement('button');b.textContent=label;
-    b.onclick=()=>{
-      if(next!=='start')bubble(label,'me',pic);
-      go(next)
-    };
+    b.onclick=()=>{if(next!=='start')bubble(label,'me');setTimeout(()=>go(next),300)};
     choices.appendChild(b)
   })
 }
 go('start');
 
-// QUIZ ABOUT YOUR RELATIONSHIP: edit to your real answers (c = index of correct answer, starting at 0)
+// QUIZ (edit to your real answers; c = index of correct answer, starting at 0)
 const quiz=[
- {q:"Where did we first talk?",a:["Instagram","Snapchat"],c:0},
- {q:"What did I say about your pfp?",a:["I can't take you seriously with that pfp","I love your pfp"],c:0},
- {q:"What animal is on the pfp?",a:["A horse","A dog"],c:0},
- {q:"Who said 'I think I'm falling for you' first?",a:["Me","You"],c:0},
+ {q:"How did we first start talking?",a:["I replied to a note","A random follow"],c:0},
+ {q:"What did the first message say about the pfp?",a:["I can't take anything seriously with it","I love it"],c:0},
+ {q:"Why was the pfp 'so perfect'?",a:["Everyone hates it","It's aesthetic"],c:0},
+ {q:"They don't know ____?",a:["ball","art"],c:0},
  {q:"What color is "+NAME+"'s birthday?",a:["Orange","Green"],c:0}
 ];
 let qi=0,sc=0;
 function showQ(){
-  const el=document.getElementById('q');
-  if(qi>=quiz.length){el.innerHTML='';document.getElementById('score').textContent=`Done! Score: ${sc}/${quiz.length} 🎉`;return}
-  const o=quiz[qi];
-  el.innerHTML=`<p>${o.q}</p>`;
+  const el=$('q');
+  if(qi>=quiz.length){el.innerHTML='';$('score').textContent=`Done! Score: ${sc}/${quiz.length} 🎉`;confetti();return}
+  const o=quiz[qi];el.innerHTML=`<p>${o.q}</p>`;
   o.a.forEach((t,i)=>{
     const b=document.createElement('button');b.textContent=t;
-    b.onclick=()=>{if(i===o.c)sc++;qi++;showQ()};
-    el.appendChild(b)
+    b.onclick=()=>{if(i===o.c)sc++;qi++;showQ()};el.appendChild(b)
   })
 }
 showQ();
 
-// ORANGE GAME
+// DOODLE PAD
+const pad=$('pad'),ctx=pad.getContext('2d');
+let col='#ea580c',mode='draw',down=false;
+function sizePad(){pad.width=pad.clientWidth;pad.height=pad.clientHeight}
+sizePad();
+['#7a2e00','#c2410c','#ea580c','#f97316','#fb923c','#fdba74'].forEach(c=>{
+  const s=document.createElement('span');s.className='sw';s.style.background=c;
+  s.onclick=()=>{col=c;mode='draw'};$('sws').appendChild(s)
+});
+function setMode(m){mode=m}
+function clearPad(){ctx.clearRect(0,0,pad.width,pad.height)}
+function pos(e){const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]}
+pad.addEventListener('pointerdown',e=>{
+  const[x,y]=pos(e);
+  if(mode==='draw'){down=true;ctx.beginPath();ctx.moveTo(x,y);ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap='round';ctx.shadowColor=col;ctx.shadowBlur=8}
+  else{ctx.shadowBlur=0;ctx.font='36px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(mode,x,y)}
+});
+pad.addEventListener('pointermove',e=>{if(down){const[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke()}});
+['pointerup','pointerleave'].forEach(v=>pad.addEventListener(v,()=>down=false));
+
+// CAKE
+let candles=0,lit=false;
+function drawCake(){$('cake').innerHTML=(candles?(lit?'🔥':'🕯️').repeat(candles)+'<br>':'')+'🎂'}
+function addCandle(){if(candles<8){candles++;lit=false;$('wish').textContent='';drawCake()}}
+function lightCandles(){if(candles){lit=true;drawCake();$('wish').textContent='Make a wish... ✨'}}
+function blowCandles(){if(lit){lit=false;candles=0;drawCake();$('wish').textContent='🕯️ Wish made. Happy birthday, '+NAME+'! 🧡';confetti()}}
+drawCake();
+
+// BALLOONS
+let bs=0,bspawn,btimer;
+function startBalloons(){
+  const sky=$('sky');bs=0;sky.innerHTML='';$('bscore').textContent='Score: 0';
+  clearInterval(bspawn);clearTimeout(btimer);
+  bspawn=setInterval(()=>{
+    const s=document.createElement('span');s.textContent='🎈';
+    s.style.left=Math.random()*(sky.clientWidth-44)+'px';s.style.top=sky.clientHeight+'px';
+    s.style.transition='top 3.5s linear';s.style.filter=`hue-rotate(${Math.floor(Math.random()*40)-20}deg)`;
+    s.onclick=()=>{bs++;$('bscore').textContent='Score: '+bs;s.textContent='💥';setTimeout(()=>s.remove(),150)};
+    sky.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.style.top='-50px'));
+    setTimeout(()=>s.remove(),3600)
+  },500);
+  btimer=setTimeout(()=>{clearInterval(bspawn);sky.innerHTML='';$('bscore').textContent='Time! Final score: '+bs+' 🎉'},15000)
+}
+
+// ORANGES
 let gs=0,timer,spawn;
 function startGame(){
-  const arena=document.getElementById('arena');
-  gs=0;arena.innerHTML='';
-  document.getElementById('gscore').textContent='Score: 0';
+  const arena=$('arena');gs=0;arena.innerHTML='';$('gscore').textContent='Score: 0';
   clearInterval(spawn);clearTimeout(timer);
   spawn=setInterval(()=>{
     const s=document.createElement('span');s.textContent='🍊';
-    s.style.left=Math.random()*(arena.clientWidth-40)+'px';
-    s.style.top=Math.random()*(arena.clientHeight-40)+'px';
-    s.onclick=()=>{gs++;document.getElementById('gscore').textContent='Score: '+gs;s.remove()};
-    arena.appendChild(s);
-    setTimeout(()=>s.remove(),1200)
+    s.style.left=Math.random()*(arena.clientWidth-44)+'px';s.style.top=Math.random()*(arena.clientHeight-44)+'px';
+    s.onclick=()=>{gs++;$('gscore').textContent='Score: '+gs;s.remove()};
+    arena.appendChild(s);setTimeout(()=>s.remove(),1200)
   },600);
-  timer=setTimeout(()=>{clearInterval(spawn);arena.innerHTML='';document.getElementById('gscore').textContent='Time! Final score: '+gs+' 🎉'},15000)
+  timer=setTimeout(()=>{clearInterval(spawn);arena.innerHTML='';$('gscore').textContent='Time! Final score: '+gs+' 🎉'},15000)
 }
 
-// HORSE JUMP GAME
-let hy=0,hv=0,ox=0,hs=0,hrun=null;
-const track=document.getElementById('track');
-track.addEventListener('pointerdown',jump);
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&hrun){e.preventDefault();jump()}});
-function startHorse(){
-  track.innerHTML='<span id="horse" class="hz" style="left:20px;bottom:0">🐎</span><span id="ob" class="hz" style="bottom:0">🌵</span>';
-  hy=0;hv=0;hs=0;ox=track.clientWidth;clearInterval(hrun);
-  document.getElementById('hscore').textContent='Score: 0';
-  const horse=document.getElementById('horse'),ob=document.getElementById('ob');
-  hrun=setInterval(()=>{
-    hv-=1.2;hy=Math.max(0,hy+hv);if(hy===0)hv=0;
-    ox-=6+Math.min(hs*0.4,5);
-    if(ox<-40){ox=track.clientWidth;hs++;document.getElementById('hscore').textContent='Score: '+hs}
-    horse.style.bottom=hy+'px';ob.style.left=ox+'px';
-    if(ox<58&&ox>12&&hy<28){clearInterval(hrun);hrun=null;document.getElementById('hscore').textContent='Oops! Final score: '+hs+' 🐎 Tap Start to try again.'}
-  },20)
+// MEMORY MATCH
+let first=null,lock=false,moves=0,pairs=0;
+function initMemory(){
+  const g=$('mgrid');g.innerHTML='';moves=0;pairs=0;first=null;lock=false;$('mscore').textContent='Moves: 0';
+  const e=['🎂','🍊','🎈','🎁','🕯️','✨'];
+  [...e,...e].sort(()=>Math.random()-.5).forEach(v=>{
+    const c=document.createElement('div');c.className='card';c.textContent='?';c.dataset.v=v;
+    c.onclick=()=>{
+      if(lock||c.classList.contains('up'))return;
+      c.classList.add('up');c.textContent=v;
+      if(!first){first=c;return}
+      moves++;$('mscore').textContent='Moves: '+moves;
+      if(first.dataset.v===v){first=null;if(++pairs===6){$('mscore').textContent='You did it in '+moves+' moves! 🎉';confetti()}}
+      else{lock=true;const a=first;first=null;setTimeout(()=>{a.classList.remove('up');a.textContent='?';c.classList.remove('up');c.textContent='?';lock=false},700)}
+    };
+    g.appendChild(c)
+  })
 }
-function jump(){if(hrun&&hy===0)hv=15}
-
-// WISH
-function wish(){document.getElementById('wish').textContent="🕯️ Wish made. Happy birthday, "+NAME+"! 🧡"}
+initMemory();
 </script>
 </body>
 </html>
