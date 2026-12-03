@@ -1,11 +1,9 @@
 
 <script>
-/* Make interactive functions available to all HTML buttons */
-
 (function () {
     "use strict";
 
-    /* Sparkles when the screen is tapped */
+    /* SPARKLES */
     document.addEventListener('click', function(e) {
         const sparkle = document.createElement('span');
         sparkle.className = 'sparkle';
@@ -26,32 +24,25 @@
         if (!song || !musicBtn) return;
 
         if (song.paused) {
-            const playback = song.play();
-
-            if (playback !== undefined) {
-                playback.then(() => {
-                    musicBtn.textContent = 'Ⅱ';
-                }).catch(() => {
-                    alert('Please check that music/Nights.mp3 is uploaded to your GitHub repository.');
-                });
-            }
+            song.play().catch(() => {
+                alert('Please check that music/Nights.mp3 is uploaded to your GitHub repository.');
+            });
         } else {
             song.pause();
-            musicBtn.textContent = '▶';
         }
     };
 
     if (song) {
         song.addEventListener('play', () => {
-            if (musicBtn) musicBtn.textContent = 'Ⅱ';
+            musicBtn.textContent = 'Ⅱ';
         });
 
         song.addEventListener('pause', () => {
-            if (musicBtn) musicBtn.textContent = '▶';
+            musicBtn.textContent = '▶';
         });
 
         song.addEventListener('ended', () => {
-            if (musicBtn) musicBtn.textContent = '▶';
+            musicBtn.textContent = '▶';
         });
     }
 
@@ -93,9 +84,7 @@
 
             setTimeout(() => {
                 const ending = document.getElementById('dmEnding');
-
                 if (ending) ending.classList.add('show');
-
                 window.launchConfetti();
             }, 900);
 
@@ -116,12 +105,10 @@
                 confetti.style.left = Math.random() * 100 + 'vw';
                 confetti.style.fontSize =
                     (14 + Math.random() * 17) + 'px';
-
                 confetti.style.animationDuration =
                     (2.5 + Math.random() * 2) + 's';
 
                 document.body.appendChild(confetti);
-
                 setTimeout(() => confetti.remove(), 5000);
             }, i * 35);
         }
@@ -141,15 +128,11 @@
     window.openLetter = function(index) {
         const box = document.getElementById('letterContent');
 
-        if (!box || !letters[index]) return;
+        if (!box || !Number.isInteger(index) || !letters[index]) return;
 
         box.textContent = letters[index];
         box.classList.add('show');
-
-        box.scrollIntoView({
-            behavior: 'smooth',
-            block: 'nearest'
-        });
+        box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     };
 
     /* PHOTO BOOK */
@@ -169,14 +152,12 @@
 
     window.openBook = function() {
         const book = document.getElementById('photoBook');
-
         if (!book) return;
 
         book.classList.add('open');
         bookOpened = true;
 
         const instruction = document.getElementById('bookInstruction');
-
         if (instruction) {
             instruction.textContent =
                 'Your scrapbook is open! Flip through the pages ♡';
@@ -221,19 +202,12 @@
             return;
         }
 
-        if (currentPage + 2 < memories.length) {
-            currentPage += 2;
-            showPages();
-        } else {
-            currentPage = 0;
-            showPages();
+        currentPage = (currentPage + 2) % memories.length;
+        showPages();
 
-            const instruction =
-                document.getElementById('bookInstruction');
-
-            if (instruction) {
-                instruction.textContent = 'Back to the beginning ♡';
-            }
+        const instruction = document.getElementById('bookInstruction');
+        if (instruction && currentPage === 0) {
+            instruction.textContent = 'Back to the beginning ♡';
         }
     };
 
@@ -243,11 +217,8 @@
             return;
         }
 
-        if (currentPage >= 2) {
-            currentPage -= 2;
-        } else {
-            currentPage = memories.length - 2;
-        }
+        currentPage =
+            (currentPage - 2 + memories.length) % memories.length;
 
         showPages();
     };
@@ -263,12 +234,12 @@
     const popped = [];
 
     window.popBalloon = function(index) {
-        if (popped.includes(index)) return;
+        if (!Number.isInteger(index) || popped.includes(index)) return;
 
         const balloons = document.querySelectorAll('.balloon');
         const message = document.getElementById('balloonMessage');
 
-        if (!balloons[index] || !message) return;
+        if (!balloons[index] || !message || !balloonMessages[index]) return;
 
         popped.push(index);
 
@@ -319,7 +290,6 @@
 
     function renderQuestion() {
         const q = questions[questionIndex];
-
         if (!q) return;
 
         const progress = document.getElementById('quizProgress');
@@ -336,13 +306,9 @@
 
         q.a.forEach((answer, index) => {
             const button = document.createElement('button');
-
             button.textContent = answer;
-
-            button.addEventListener('click', function() {
-                answerQuestion(index);
-            });
-
+            button.type = 'button';
+            button.addEventListener('click', () => answerQuestion(index));
             options.appendChild(button);
         });
     }
@@ -350,9 +316,7 @@
     function answerQuestion(index) {
         if (questionIndex >= questions.length) return;
 
-        if (index === questions[questionIndex].correct) {
-            score++;
-        }
+        if (index === questions[questionIndex].correct) score++;
 
         questionIndex++;
 
@@ -360,24 +324,19 @@
             renderQuestion();
         } else {
             const quizCard = document.getElementById('quizCard');
-
             if (!quizCard) return;
 
             quizCard.innerHTML = `
                 <div class="quiz-result">
                     <div style="font-size:40px;">☀️</div>
-
                     <h2 style="font-family:'Playfair Display';margin-bottom:12px;">
                         Yayayya, You did it!
                     </h2>
-
                     <p>You got ${score} out of ${questions.length}.</p>
-
                     <p style="margin-top:10px;">
                         Regardless of your score, you're still the birthday unc. ♡
                     </p>
-
-                    <button class="primary-btn"
+                    <button type="button" class="primary-btn"
                         style="margin-top:20px;"
                         onclick="restartQuiz()">
                         Play again ↻
@@ -392,14 +351,11 @@
         score = 0;
 
         const quizCard = document.getElementById('quizCard');
-
         if (!quizCard) return;
 
         quizCard.innerHTML = `
             <div class="quiz-progress" id="quizProgress"></div>
-
             <h3 class="quiz-question" id="quizQuestion"></h3>
-
             <div class="quiz-options" id="quizOptions"></div>
         `;
 
@@ -420,16 +376,12 @@
                 const heart = document.createElement('span');
 
                 heart.textContent =
-                    ['♡','✦','☀️','✧'][
-                        Math.floor(Math.random() * 4)
-                    ];
+                    ['♡','✦','☀️','✧'][Math.floor(Math.random() * 4)];
 
                 heart.style.position = 'fixed';
                 heart.style.left = Math.random() * 100 + 'vw';
                 heart.style.bottom = '-30px';
-                heart.style.fontSize =
-                    (18 + Math.random() * 20) + 'px';
-
+                heart.style.fontSize = (18 + Math.random() * 20) + 'px';
                 heart.style.zIndex = '200';
                 heart.style.pointerEvents = 'none';
                 heart.style.transition =
@@ -440,7 +392,6 @@
                 requestAnimationFrame(() => {
                     heart.style.transform =
                         `translateY(-${window.innerHeight + 80}px) rotate(180deg)`;
-
                     heart.style.opacity = '0';
                 });
 
@@ -449,7 +400,7 @@
         }
     };
 
-    /* START THE QUIZ */
+    /* START QUIZ */
     renderQuestion();
 
 })();
